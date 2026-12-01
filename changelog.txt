@@ -1,1 +1,1 @@
-[+] Added Steam Library build update icon button next to the game action button
+[+] Automatically updates outdated setManifestid entries in-place and triggers hot-reload so Steam schedules updates natively

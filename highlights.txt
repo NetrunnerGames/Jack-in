@@ -1,1 +1,1 @@
-- Added Steam Library build update icon button when a newer build is available
+- Automatic in-place build update + hot-reload so Steam places updates into Downloads -> Scheduled
