@@ -1,1 +1,1 @@
-- Automatic in-place build update + hot-reload so Steam places updates into Downloads -> Scheduled
+﻿- Workshop "+" button now downloads manifests directly via DataJackUI

@@ -559,6 +559,61 @@
     }
   })();
 
+  // ============================================
+  // WORKSHOP "+" (SUBSCRIBE TO DOWNLOAD) -> DATAJACKUI
+  // ============================================
+  (function initWorkshopSubscribeHook() {
+    const href = window.location.href || "";
+    if (!href.includes("steamcommunity.com/")) return;
+    if (!href.includes("/workshop") && !href.includes("/sharedfiles")) return;
+
+    function extractWorkshopId(el) {
+      const btn = el.closest("[id^='SubscribeItemBtn'], .general_btn.subscribe, .subscribeIcon, [data-publishedfileid]");
+      if (!btn) return null;
+      const attrId = btn.getAttribute("data-publishedfileid") || "";
+      if (/^\d+$/.test(attrId)) return attrId;
+      const idMatch = (btn.id || "").match(/SubscribeItemBtn(\d+)/);
+      if (idMatch) return idMatch[1];
+      const onclick = btn.getAttribute("onclick") || "";
+      const fnMatch = onclick.match(/SubscribeItem\(\s*['"]?(\d+)/);
+      if (fnMatch) return fnMatch[1];
+      const card = btn.closest(".workshopItem");
+      const link = card ? card.querySelector("a[href*='id=']") : null;
+      const linkMatch = (link?.getAttribute("href") || "").match(/[?&]id=(\d+)/);
+      if (linkMatch) return linkMatch[1];
+      const pageMatch = (window.location.search || "").match(/[?&]id=(\d+)/);
+      return pageMatch ? pageMatch[1] : null;
+    }
+
+    document.addEventListener("click", async (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const btn = target.closest("[id^='SubscribeItemBtn'], .general_btn.subscribe, .subscribeIcon, [title*='Subscribe to Download']");
+      if (!btn) return;
+
+      const workshopId = extractWorkshopId(btn);
+      if (!workshopId) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+
+      const prevTitle = btn.getAttribute("title") || "";
+      btn.setAttribute("title", "Downloading manifest via DataJackUI...");
+      try {
+        const res = await fetch(`http://127.0.0.1:6767/workshop/${workshopId}/download`, { method: "POST" });
+        if (res.ok) {
+          btn.setAttribute("title", "Downloaded manifest via DataJackUI");
+          btn.classList.add("toggled");
+        } else {
+          btn.setAttribute("title", prevTitle || "DataJackUI workshop download failed");
+        }
+      } catch (_) {
+        btn.setAttribute("title", prevTitle || "DataJackUI unavailable");
+      }
+    }, true);
+  })();
+
 })();
 
 // ============================================
@@ -758,6 +813,61 @@
     if (document.body) {
       obs.observe(document.body, { childList: true, subtree: true });
     }
+  })();
+
+  // ============================================
+  // WORKSHOP "+" (SUBSCRIBE TO DOWNLOAD) -> DATAJACKUI
+  // ============================================
+  (function initWorkshopSubscribeHook() {
+    const href = window.location.href || "";
+    if (!href.includes("steamcommunity.com/")) return;
+    if (!href.includes("/workshop") && !href.includes("/sharedfiles")) return;
+
+    function extractWorkshopId(el) {
+      const btn = el.closest("[id^='SubscribeItemBtn'], .general_btn.subscribe, .subscribeIcon, [data-publishedfileid]");
+      if (!btn) return null;
+      const attrId = btn.getAttribute("data-publishedfileid") || "";
+      if (/^\d+$/.test(attrId)) return attrId;
+      const idMatch = (btn.id || "").match(/SubscribeItemBtn(\d+)/);
+      if (idMatch) return idMatch[1];
+      const onclick = btn.getAttribute("onclick") || "";
+      const fnMatch = onclick.match(/SubscribeItem\(\s*['"]?(\d+)/);
+      if (fnMatch) return fnMatch[1];
+      const card = btn.closest(".workshopItem");
+      const link = card ? card.querySelector("a[href*='id=']") : null;
+      const linkMatch = (link?.getAttribute("href") || "").match(/[?&]id=(\d+)/);
+      if (linkMatch) return linkMatch[1];
+      const pageMatch = (window.location.search || "").match(/[?&]id=(\d+)/);
+      return pageMatch ? pageMatch[1] : null;
+    }
+
+    document.addEventListener("click", async (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const btn = target.closest("[id^='SubscribeItemBtn'], .general_btn.subscribe, .subscribeIcon, [title*='Subscribe to Download']");
+      if (!btn) return;
+
+      const workshopId = extractWorkshopId(btn);
+      if (!workshopId) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+
+      const prevTitle = btn.getAttribute("title") || "";
+      btn.setAttribute("title", "Downloading manifest via DataJackUI...");
+      try {
+        const res = await fetch(`http://127.0.0.1:6767/workshop/${workshopId}/download`, { method: "POST" });
+        if (res.ok) {
+          btn.setAttribute("title", "Downloaded manifest via DataJackUI");
+          btn.classList.add("toggled");
+        } else {
+          btn.setAttribute("title", prevTitle || "DataJackUI workshop download failed");
+        }
+      } catch (_) {
+        btn.setAttribute("title", prevTitle || "DataJackUI unavailable");
+      }
+    }, true);
   })();
 
 })();
@@ -3634,6 +3744,61 @@
     if (document.body) {
       obs.observe(document.body, { childList: true, subtree: true });
     }
+  })();
+
+  // ============================================
+  // WORKSHOP "+" (SUBSCRIBE TO DOWNLOAD) -> DATAJACKUI
+  // ============================================
+  (function initWorkshopSubscribeHook() {
+    const href = window.location.href || "";
+    if (!href.includes("steamcommunity.com/")) return;
+    if (!href.includes("/workshop") && !href.includes("/sharedfiles")) return;
+
+    function extractWorkshopId(el) {
+      const btn = el.closest("[id^='SubscribeItemBtn'], .general_btn.subscribe, .subscribeIcon, [data-publishedfileid]");
+      if (!btn) return null;
+      const attrId = btn.getAttribute("data-publishedfileid") || "";
+      if (/^\d+$/.test(attrId)) return attrId;
+      const idMatch = (btn.id || "").match(/SubscribeItemBtn(\d+)/);
+      if (idMatch) return idMatch[1];
+      const onclick = btn.getAttribute("onclick") || "";
+      const fnMatch = onclick.match(/SubscribeItem\(\s*['"]?(\d+)/);
+      if (fnMatch) return fnMatch[1];
+      const card = btn.closest(".workshopItem");
+      const link = card ? card.querySelector("a[href*='id=']") : null;
+      const linkMatch = (link?.getAttribute("href") || "").match(/[?&]id=(\d+)/);
+      if (linkMatch) return linkMatch[1];
+      const pageMatch = (window.location.search || "").match(/[?&]id=(\d+)/);
+      return pageMatch ? pageMatch[1] : null;
+    }
+
+    document.addEventListener("click", async (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const btn = target.closest("[id^='SubscribeItemBtn'], .general_btn.subscribe, .subscribeIcon, [title*='Subscribe to Download']");
+      if (!btn) return;
+
+      const workshopId = extractWorkshopId(btn);
+      if (!workshopId) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+
+      const prevTitle = btn.getAttribute("title") || "";
+      btn.setAttribute("title", "Downloading manifest via DataJackUI...");
+      try {
+        const res = await fetch(`http://127.0.0.1:6767/workshop/${workshopId}/download`, { method: "POST" });
+        if (res.ok) {
+          btn.setAttribute("title", "Downloaded manifest via DataJackUI");
+          btn.classList.add("toggled");
+        } else {
+          btn.setAttribute("title", prevTitle || "DataJackUI workshop download failed");
+        }
+      } catch (_) {
+        btn.setAttribute("title", prevTitle || "DataJackUI unavailable");
+      }
+    }, true);
   })();
 
 })();

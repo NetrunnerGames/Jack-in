@@ -1,1 +1,1 @@
-[+] Automatically updates outdated setManifestid entries in-place and triggers hot-reload so Steam schedules updates natively
+﻿[+] Intercept Steam Workshop "+" (Subscribe to Download) button to download manifests directly via DataJackUI
