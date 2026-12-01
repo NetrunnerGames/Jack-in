@@ -4,7 +4,7 @@
       <stop offset="0%" stop-color="#111520"/>
       <stop offset="100%" stop-color="#07090e"/>
     </linearGradient>
-    <linearGradient id="cyan" x1="24" y1="32" x2="104" y2="96" gradientUnits="userSpaceOnUse">
+    <linearGradient id="cyan" x1="20" y1="32" x2="108" y2="96" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#22d3ee"/>
       <stop offset="100%" stop-color="#0284c7"/>
     </linearGradient>
@@ -13,12 +13,19 @@
   <!-- Clean Rounded-Square App Icon -->
   <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)" stroke="#1e293b" stroke-width="2"/>
 
-  <!-- Neural Socket (Right) -->
-  <circle cx="84" cy="64" r="20" fill="#0b0f19" stroke="url(#cyan)" stroke-width="5"/>
-  <circle cx="84" cy="64" r="6" fill="#ff2a6d"/>
+  <!-- Left: Circuit-Trace USB / Personal-Link Plug -->
+  <path d="M18 54 H28 L34 60 H40" stroke="url(#cyan)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 64 H40" stroke="url(#cyan)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M18 74 H28 L34 68 H40" stroke="url(#cyan)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="40" y="50" width="20" height="28" rx="4" fill="url(#cyan)"/>
+  <rect x="60" y="56" width="10" height="16" rx="1.5" fill="#e2e8f0"/>
+  <line x1="63" y1="60" x2="67" y2="60" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="63" y1="68" x2="67" y2="68" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
 
-  <!-- Jack-in Plug & Cable (Left -> Socket) -->
-  <line x1="20" y1="64" x2="36" y2="64" stroke="url(#cyan)" stroke-width="6" stroke-linecap="round"/>
-  <rect x="36" y="50" width="22" height="28" rx="6" fill="url(#cyan)"/>
-  <line x1="58" y1="64" x2="72" y2="64" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+  <!-- Right: Cyberware Circuit Socket & PCB Traces -->
+  <polygon points="74,46 98,46 104,52 104,76 98,82 74,82" fill="#0b0f19" stroke="url(#cyan)" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="81" y="54" width="12" height="20" rx="2" fill="#ff2a6d"/>
+  <path d="M104 56 H110 L114 52" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 64 H114" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M104 72 H110 L114 76" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
