@@ -26,8 +26,7 @@ A Steam CEF & Millennium plugin for 1-click game additions, automatic build upda
 
 - **1-Click Store Integration**: Adds **Add via DataJackUI** buttons directly onto Steam store pages with live download/install status.
 - **Automatic Library Build Updates**: Checks installed games when viewed in the Steam Library, updates outdated `setManifestid` entries in-place, and triggers `/hot-reload` so Steam schedules updates natively under **Downloads → Scheduled**.
-- **Custom Themes & Localization**: Includes built-in themes (`catppuccin`, `dark`, `dracula`, `forest`, `ocean`, `purple`, `rosepine`, `space`, and more) plus multi-language UI support.
-- **Gamepad Navigation**: Full controller/Big Picture navigation support across injected overlays and menus.
+- **Gamepad Navigation**: Full controller/Big Picture navigation support across injected controls.
 - **Local RPC Bridge**: Communicates securely with the local DataJackUI desktop app (`127.0.0.1:6767`) via the Millennium Lua backend (`backend/main.lua`).
 
 ---
