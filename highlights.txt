@@ -1,3 +1,1 @@
-- Updated embedded base64 icon asset in frontend
-- Updated Discord community URL
-- Bumped Jack-in plugin to v1.6
+- Added Steam Library build update icon button when a newer build is available

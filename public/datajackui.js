@@ -523,6 +523,77 @@
       return state.gamepadConnected;
     },
   };
+  // ============================================
+  // STEAM LIBRARY BUILD UPDATE ICON BUTTON
+  // ============================================
+  (function initLibraryBuildUpdateButton() {
+    const UPDATE_ICON_URI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLXJlZnJlc2gtY2N3LWRvdCBwcmV2aWV3LWljb24iPjxwYXRoIGQ9Ik0yMSAxMmE5IDkgMCAwIDAtOS05IDkuNzUgOS43NSAwIDAgMC02Ljc0IDIuNzRMMyA4Ii8+PHBhdGggZD0iTTMgM3Y1aDUiLz48cGF0aCBkPSJNMyAxMmE5IDkgMCAwIDAgOSA5IDkuNzUgOS43NSAwIDAgMCA2Ljc0LTIuNzRMMjEgMTYiLz48cGF0aCBkPSJNMTYgMTZoNXY1Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMSIvPjwvc3ZnPg==";
+    const checkedApps = window.__djBuildUpdateCache || (window.__djBuildUpdateCache = {});
+
+    function getLibraryAppId() {
+      const m = (window.location.href || "").match(/\/app\/(\d+)/) || (window.location.hash || "").match(/\/app\/(\d+)/);
+      return m ? m[1] : null;
+    }
+
+    async function checkAndInject(appId, actionContainer) {
+      if (!appId || !actionContainer || actionContainer.querySelector("#dj-build-update-btn")) return;
+      if (!(appId in checkedApps)) {
+        checkedApps[appId] = { pending: true };
+        try {
+          const res = await fetch(`http://127.0.0.1:6767/check-build-update/${appId}`);
+          checkedApps[appId] = res.ok ? await res.json() : { updateAvailable: false };
+        } catch (_) {
+          checkedApps[appId] = { updateAvailable: false };
+        }
+      }
+      const info = checkedApps[appId];
+      if (!info || !info.updateAvailable || actionContainer.querySelector("#dj-build-update-btn")) return;
+
+      const btn = document.createElement("button");
+      btn.id = "dj-build-update-btn";
+      btn.type = "button";
+      btn.title = info.buildId ? `Update available (Build ${info.buildId})` : "Update available";
+      btn.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:8px;border-radius:4px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.14);cursor:pointer;vertical-align:middle;";
+      const img = document.createElement("img");
+      img.src = UPDATE_ICON_URI;
+      img.style.cssText = "width:18px;height:18px;filter:invert(76%) sepia(56%) saturate(1352%) hue-rotate(165deg) brightness(101%) contrast(96%);";
+      btn.appendChild(img);
+
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        btn.style.opacity = "0.6";
+        try {
+          const res = await fetch(`http://127.0.0.1:6767/apply-build-update/${appId}`, { method: "POST" });
+          const data = res.ok ? await res.json() : {};
+          if (data.ok) {
+            checkedApps[appId] = { updateAvailable: false };
+            btn.remove();
+          } else {
+            btn.disabled = false;
+            btn.style.opacity = "1";
+          }
+        } catch (_) {
+          btn.disabled = false;
+          btn.style.opacity = "1";
+        }
+      });
+
+      actionContainer.appendChild(btn);
+    }
+
+    const obs = new MutationObserver(() => {
+      const appId = getLibraryAppId();
+      if (!appId) return;
+      const playSection = document.querySelector('[class*="appactionbutton_PlayButtonSection"], [class*="AppActionButton"], [class*="gameaction"]');
+      if (playSection && playSection.parentElement) {
+        checkAndInject(appId, playSection.parentElement);
+      }
+    });
+    if (document.body) {
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  })();
+
 })();
 
 // ============================================
@@ -688,7 +759,78 @@
         return Promise.resolve({ success: true });
       },
     };
+    // ============================================
+  // STEAM LIBRARY BUILD UPDATE ICON BUTTON
+  // ============================================
+  (function initLibraryBuildUpdateButton() {
+    const UPDATE_ICON_URI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLXJlZnJlc2gtY2N3LWRvdCBwcmV2aWV3LWljb24iPjxwYXRoIGQ9Ik0yMSAxMmE5IDkgMCAwIDAtOS05IDkuNzUgOS43NSAwIDAgMC02Ljc0IDIuNzRMMyA4Ii8+PHBhdGggZD0iTTMgM3Y1aDUiLz48cGF0aCBkPSJNMyAxMmE5IDkgMCAwIDAgOSA5IDkuNzUgOS43NSAwIDAgMCA2Ljc0LTIuNzRMMjEgMTYiLz48cGF0aCBkPSJNMTYgMTZoNXY1Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMSIvPjwvc3ZnPg==";
+    const checkedApps = window.__djBuildUpdateCache || (window.__djBuildUpdateCache = {});
+
+    function getLibraryAppId() {
+      const m = (window.location.href || "").match(/\/app\/(\d+)/) || (window.location.hash || "").match(/\/app\/(\d+)/);
+      return m ? m[1] : null;
+    }
+
+    async function checkAndInject(appId, actionContainer) {
+      if (!appId || !actionContainer || actionContainer.querySelector("#dj-build-update-btn")) return;
+      if (!(appId in checkedApps)) {
+        checkedApps[appId] = { pending: true };
+        try {
+          const res = await fetch(`http://127.0.0.1:6767/check-build-update/${appId}`);
+          checkedApps[appId] = res.ok ? await res.json() : { updateAvailable: false };
+        } catch (_) {
+          checkedApps[appId] = { updateAvailable: false };
+        }
+      }
+      const info = checkedApps[appId];
+      if (!info || !info.updateAvailable || actionContainer.querySelector("#dj-build-update-btn")) return;
+
+      const btn = document.createElement("button");
+      btn.id = "dj-build-update-btn";
+      btn.type = "button";
+      btn.title = info.buildId ? `Update available (Build ${info.buildId})` : "Update available";
+      btn.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:8px;border-radius:4px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.14);cursor:pointer;vertical-align:middle;";
+      const img = document.createElement("img");
+      img.src = UPDATE_ICON_URI;
+      img.style.cssText = "width:18px;height:18px;filter:invert(76%) sepia(56%) saturate(1352%) hue-rotate(165deg) brightness(101%) contrast(96%);";
+      btn.appendChild(img);
+
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        btn.style.opacity = "0.6";
+        try {
+          const res = await fetch(`http://127.0.0.1:6767/apply-build-update/${appId}`, { method: "POST" });
+          const data = res.ok ? await res.json() : {};
+          if (data.ok) {
+            checkedApps[appId] = { updateAvailable: false };
+            btn.remove();
+          } else {
+            btn.disabled = false;
+            btn.style.opacity = "1";
+          }
+        } catch (_) {
+          btn.disabled = false;
+          btn.style.opacity = "1";
+        }
+      });
+
+      actionContainer.appendChild(btn);
+    }
+
+    const obs = new MutationObserver(() => {
+      const appId = getLibraryAppId();
+      if (!appId) return;
+      const playSection = document.querySelector('[class*="appactionbutton_PlayButtonSection"], [class*="AppActionButton"], [class*="gameaction"]');
+      if (playSection && playSection.parentElement) {
+        checkAndInject(appId, playSection.parentElement);
+      }
+    });
+    if (document.body) {
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
   })();
+
+})();
 
   // Big Picture Mode Detector - Multi-method system for maximum reliability
   function isBigPictureMode() {
@@ -3528,4 +3670,75 @@
   // unconditionally. Setting it here regardless of that outcome is exactly the bug that caused pages to
   // occasionally load with no button/icon until a manual refresh — the loop would see "ready" and stop
   // retrying before the UI had actually been created.
+  // ============================================
+  // STEAM LIBRARY BUILD UPDATE ICON BUTTON
+  // ============================================
+  (function initLibraryBuildUpdateButton() {
+    const UPDATE_ICON_URI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLXJlZnJlc2gtY2N3LWRvdCBwcmV2aWV3LWljb24iPjxwYXRoIGQ9Ik0yMSAxMmE5IDkgMCAwIDAtOS05IDkuNzUgOS43NSAwIDAgMC02Ljc0IDIuNzRMMyA4Ii8+PHBhdGggZD0iTTMgM3Y1aDUiLz48cGF0aCBkPSJNMyAxMmE5IDkgMCAwIDAgOSA5IDkuNzUgOS43NSAwIDAgMCA2Ljc0LTIuNzRMMjEgMTYiLz48cGF0aCBkPSJNMTYgMTZoNXY1Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMSIvPjwvc3ZnPg==";
+    const checkedApps = window.__djBuildUpdateCache || (window.__djBuildUpdateCache = {});
+
+    function getLibraryAppId() {
+      const m = (window.location.href || "").match(/\/app\/(\d+)/) || (window.location.hash || "").match(/\/app\/(\d+)/);
+      return m ? m[1] : null;
+    }
+
+    async function checkAndInject(appId, actionContainer) {
+      if (!appId || !actionContainer || actionContainer.querySelector("#dj-build-update-btn")) return;
+      if (!(appId in checkedApps)) {
+        checkedApps[appId] = { pending: true };
+        try {
+          const res = await fetch(`http://127.0.0.1:6767/check-build-update/${appId}`);
+          checkedApps[appId] = res.ok ? await res.json() : { updateAvailable: false };
+        } catch (_) {
+          checkedApps[appId] = { updateAvailable: false };
+        }
+      }
+      const info = checkedApps[appId];
+      if (!info || !info.updateAvailable || actionContainer.querySelector("#dj-build-update-btn")) return;
+
+      const btn = document.createElement("button");
+      btn.id = "dj-build-update-btn";
+      btn.type = "button";
+      btn.title = info.buildId ? `Update available (Build ${info.buildId})` : "Update available";
+      btn.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:8px;border-radius:4px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.14);cursor:pointer;vertical-align:middle;";
+      const img = document.createElement("img");
+      img.src = UPDATE_ICON_URI;
+      img.style.cssText = "width:18px;height:18px;filter:invert(76%) sepia(56%) saturate(1352%) hue-rotate(165deg) brightness(101%) contrast(96%);";
+      btn.appendChild(img);
+
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        btn.style.opacity = "0.6";
+        try {
+          const res = await fetch(`http://127.0.0.1:6767/apply-build-update/${appId}`, { method: "POST" });
+          const data = res.ok ? await res.json() : {};
+          if (data.ok) {
+            checkedApps[appId] = { updateAvailable: false };
+            btn.remove();
+          } else {
+            btn.disabled = false;
+            btn.style.opacity = "1";
+          }
+        } catch (_) {
+          btn.disabled = false;
+          btn.style.opacity = "1";
+        }
+      });
+
+      actionContainer.appendChild(btn);
+    }
+
+    const obs = new MutationObserver(() => {
+      const appId = getLibraryAppId();
+      if (!appId) return;
+      const playSection = document.querySelector('[class*="appactionbutton_PlayButtonSection"], [class*="AppActionButton"], [class*="gameaction"]');
+      if (playSection && playSection.parentElement) {
+        checkAndInject(appId, playSection.parentElement);
+      }
+    });
+    if (document.body) {
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  })();
+
 })();

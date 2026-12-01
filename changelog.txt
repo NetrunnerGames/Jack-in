@@ -1,3 +1,1 @@
-[+] Updated embedded base64 icon data URI in datajackui.js
-[+] Updated community Discord invitation link in frontend navigation
-[+] Synchronized plugin package manifest and installation hashes for v1.6
+[+] Added Steam Library build update icon button next to the game action button
