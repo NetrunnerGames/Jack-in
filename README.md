@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/datajackui-icon.png" width="96" height="96" alt="Jack-in Icon" />
+<img src="public/jackin-logo.svg" width="96" height="96" alt="Jack-in Icon" />
 
 # Jack-in
 
