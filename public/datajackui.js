@@ -715,21 +715,6 @@
     setTimeout(checkUrlChange, 100);
   };
 
-  // Load themes + translations early so the UI is styled and localized from the first paint.
-  function bootSettings() {
-    if (typeof Millennium === "undefined" || typeof Millennium.callServerMethod !== "function") {
-        setTimeout(bootSettings, 200);
-        return;
-    }
-    loadThemes().then(function() {
-        return fetchSettingsConfig();
-    }).then(function() {
-    }).catch(function(e) {
-        try { backendLog("DataJackUI: Boot sequence failed: " + String(e)); } catch(_) {}
-    });
-  }
-  bootSettings();
-
   // Catch dynamically added content: Steam builds out the header and the game-page button
   // row asynchronously (and re-injects links well after page load). Debounce each mutation
   // burst into one cheap check — if a target container is present but our button isn't there
