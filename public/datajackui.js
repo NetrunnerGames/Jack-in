@@ -273,42 +273,7 @@
         return Promise.resolve({ success: true });
       },
     };
-    // ============================================
-  // STEAM LIBRARY AUTO BUILD UPDATE + HOT-RELOAD
-  // ============================================
-  (function initLibraryAutoBuildUpdate() {
-    const checkedApps = window.__djBuildUpdateCache || (window.__djBuildUpdateCache = {});
-
-    function getLibraryAppId() {
-      const m = (window.location.href || "").match(/\/app\/(\d+)/) || (window.location.hash || "").match(/\/app\/(\d+)/);
-      return m ? m[1] : null;
-    }
-
-    async function checkAndAutoUpdate(appId) {
-      if (!appId || (appId in checkedApps)) return;
-      checkedApps[appId] = true;
-      try {
-        const res = await fetch(`http://127.0.0.1:6767/check-build-update/${appId}`);
-        const info = res.ok ? await res.json() : null;
-        if (!info || !info.updateAvailable) return;
-
-        const applyRes = await fetch(`http://127.0.0.1:6767/apply-build-update/${appId}`, { method: "POST" });
-        const applyData = applyRes.ok ? await applyRes.json() : null;
-        if (applyData && applyData.ok && applyData.updatedCount > 0) {
-          await fetch("http://127.0.0.1:6767/hot-reload", { method: "POST" });
-        }
-      } catch (_) {}
-    }
-
-    const obs = new MutationObserver(() => {
-      const appId = getLibraryAppId();
-      if (appId) checkAndAutoUpdate(appId);
-    });
-    if (document.body) {
-      obs.observe(document.body, { childList: true, subtree: true });
-    }
-  })();
-
+  
   // ============================================
   // WORKSHOP "+" (SUBSCRIBE TO DOWNLOAD) -> DATAJACKUI
   // ============================================
@@ -3181,41 +3146,6 @@
   // unconditionally. Setting it here regardless of that outcome is exactly the bug that caused pages to
   // occasionally load with no button/icon until a manual refresh — the loop would see "ready" and stop
   // retrying before the UI had actually been created.
-  // ============================================
-  // STEAM LIBRARY AUTO BUILD UPDATE + HOT-RELOAD
-  // ============================================
-  (function initLibraryAutoBuildUpdate() {
-    const checkedApps = window.__djBuildUpdateCache || (window.__djBuildUpdateCache = {});
-
-    function getLibraryAppId() {
-      const m = (window.location.href || "").match(/\/app\/(\d+)/) || (window.location.hash || "").match(/\/app\/(\d+)/);
-      return m ? m[1] : null;
-    }
-
-    async function checkAndAutoUpdate(appId) {
-      if (!appId || (appId in checkedApps)) return;
-      checkedApps[appId] = true;
-      try {
-        const res = await fetch(`http://127.0.0.1:6767/check-build-update/${appId}`);
-        const info = res.ok ? await res.json() : null;
-        if (!info || !info.updateAvailable) return;
-
-        const applyRes = await fetch(`http://127.0.0.1:6767/apply-build-update/${appId}`, { method: "POST" });
-        const applyData = applyRes.ok ? await applyRes.json() : null;
-        if (applyData && applyData.ok && applyData.updatedCount > 0) {
-          await fetch("http://127.0.0.1:6767/hot-reload", { method: "POST" });
-        }
-      } catch (_) {}
-    }
-
-    const obs = new MutationObserver(() => {
-      const appId = getLibraryAppId();
-      if (appId) checkAndAutoUpdate(appId);
-    });
-    if (document.body) {
-      obs.observe(document.body, { childList: true, subtree: true });
-    }
-  })();
 
   // ============================================
   // WORKSHOP "+" (SUBSCRIBE TO DOWNLOAD) -> DATAJACKUI
