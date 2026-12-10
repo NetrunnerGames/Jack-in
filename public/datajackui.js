@@ -492,38 +492,155 @@
     pollTimer: null, // id of the active GetDataJackUIAddStatus setInterval, so cancel/close can stop it
   };
 
-  // Games Database - backend handles caching
-  // Fixes - backend handles caching
-  const TRANSLATION_PLACEHOLDER = "translation missing";
+  let lastButtonCheckTime = 0;
+  const BUTTON_CHECK_THROTTLE = 800;
 
-  // Theme definitions (pulled from themes.json; inline only used as fallback)
-  const DEFAULT_THEMES = {
-    original: {
-      bgPrimary: "#1b2838",
-      bgSecondary: "#2a475e",
-      bgTertiary: "rgba(44, 79, 112, 0.86)",
-      bgHover: "rgba(68, 112, 153, 0.86)",
-      bgContainer: "rgba(40, 74, 102, 0.6)",
-      accent: "#66c0f4",
-      accentLight: "#a4d7f5",
-      border: "rgba(102,192,244,0.3)",
-      borderHover: "rgba(102,192,244,0.8)",
-      text: "#fff",
-      textSecondary: "#c7d5e0",
-      gradient: "linear-gradient(135deg, #66c0f4 0%, #a4d7f5 100%)",
-      gradientLight: "linear-gradient(135deg, #a4d7f5 0%, #7dd4ff 100%)",
-      shadow: "rgba(102,192,244,0.4)",
-      shadowHover: "rgba(102,192,244,0.6)",
-    },
-  };
-
-  // Runtime THEMES map - start with fallback, then hydrate from themes.json/backend.
-  let THEMES = DEFAULT_THEMES;
-  let themesLoaded = false;
-
-  // Trigger load (non-blocking). Keeps DEFAULT_THEMES as a safe fallback.
   function t(key, fallback) { return fallback !== undefined ? fallback : key; }
   function lt(text) { return text; }
+
+  function addDataJackUIButton(force) {
+    const now = Date.now();
+    if (!force && now - lastButtonCheckTime < BUTTON_CHECK_THROTTLE) return;
+    lastButtonCheckTime = now;
+
+    const currentUrl = window.location.href;
+    if (window.__DataJackUILastUrl !== currentUrl) {
+      window.__DataJackUILastUrl = currentUrl;
+      window.__DataJackUIButtonInserted = false;
+      window.__DataJackUIGameAdded = false;
+      window.__DataJackUIPresenceCheckInFlight = false;
+      window.__DataJackUIPresenceCheckAppId = undefined;
+    }
+
+    const isBigPicture = window.__DATAJACKUI_IS_BIG_PICTURE__;
+    let targetContainer;
+    if (isBigPicture) {
+      const queueBtn = document.querySelector("#queueBtnFollow");
+      targetContainer = queueBtn ? queueBtn.parentElement : null;
+    } else {
+      targetContainer =
+        document.querySelector(".steamdb-buttons") ||
+        document.querySelector("[data-steamdb-buttons]") ||
+        document.querySelector(".apphub_OtherSiteInfo");
+    }
+    if (!targetContainer) return;
+
+    const existingBtn = document.querySelector(".datajackui-button");
+    if (existingBtn || window.__DataJackUIButtonInserted || window.__DataJackUIGameAdded) return;
+
+    const match =
+      window.location.href.match(/https:\/\/store\.steampowered\.com\/app\/(\d+)/) ||
+      window.location.href.match(/https:\/\/steamcommunity\.com\/app\/(\d+)/);
+    const appid = match ? parseInt(match[1], 10) : NaN;
+    if (isNaN(appid) || typeof Millennium === "undefined" || typeof Millennium.callServerMethod !== "function") {
+      return;
+    }
+
+    if (
+      window.__DataJackUIPresenceCheckInFlight &&
+      window.__DataJackUIPresenceCheckAppId === appid &&
+      Date.now() - (window.__DataJackUIPresenceCheckAt || 0) < 8000
+    ) {
+      return;
+    }
+    window.__DataJackUIPresenceCheckInFlight = true;
+    window.__DataJackUIPresenceCheckAt = Date.now();
+    window.__DataJackUIPresenceCheckAppId = appid;
+    window.__DataJackUICurrentAppId = appid;
+
+    window.Millennium.callServerMethod("datajackui", "HasDataJackUIForApp", { appid })
+      .then(function (payload) {
+        return typeof payload === "string" ? JSON.parse(payload) : payload;
+      })
+      .then(function (payload) {
+        window.__DataJackUIPresenceCheckInFlight = false;
+        if (payload && payload.success && payload.exists === true) {
+          window.__DataJackUIGameAdded = true;
+          return;
+        }
+        if (document.querySelector(".datajackui-button") || window.__DataJackUIButtonInserted) return;
+
+        const referenceBtn = isBigPicture
+          ? document.querySelector("#queueBtnFollow")
+          : targetContainer.querySelector("a");
+
+        const datajackuiButton = document.createElement("a");
+        datajackuiButton.href = "#";
+        datajackuiButton.className =
+          referenceBtn && referenceBtn.className
+            ? referenceBtn.className + " datajackui-button"
+            : "btnv6_blue_hoverfade btn_medium datajackui-button";
+
+        const span = document.createElement("span");
+        span.textContent = "Add via DataJackUI";
+        datajackuiButton.appendChild(span);
+        datajackuiButton.title = "Add via DataJackUI";
+        datajackuiButton.setAttribute("data-tooltip-text", "Add via DataJackUI");
+
+        try {
+          if (referenceBtn) {
+            const cs = window.getComputedStyle(referenceBtn);
+            datajackuiButton.style.marginLeft = cs.marginLeft;
+            datajackuiButton.style.marginRight = cs.marginRight;
+          }
+        } catch (_) {}
+
+        if (referenceBtn && referenceBtn.after) {
+          referenceBtn.after(datajackuiButton);
+        } else {
+          targetContainer.appendChild(datajackuiButton);
+        }
+        window.__DataJackUIButtonInserted = true;
+        backendLog("DataJackUI button inserted");
+      })
+      .catch(function () {
+        window.__DataJackUIPresenceCheckInFlight = false;
+      });
+  }
+
+  function ensureDataJackUIUI(attempt) {
+    attempt = attempt || 0;
+    try {
+      addDataJackUIButton(true);
+    } catch (err) {
+      backendLog("DataJackUI: ensureDataJackUIUI attempt " + attempt + " threw: " + err);
+    }
+    const done =
+      !!document.querySelector(".datajackui-button") ||
+      window.__DataJackUIGameAdded === true ||
+      attempt >= 12;
+    if (done) {
+      window.__DataJackUIReady = true;
+      return;
+    }
+    setTimeout(function () {
+      ensureDataJackUIUI(attempt + 1);
+    }, 600);
+  }
+
+  function onFrontendReady() {
+    ensureDataJackUIUI(0);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", onFrontendReady);
+  } else {
+    onFrontendReady();
+  }
+
+  document.addEventListener("click", function (evt) {
+    if (!evt.target || !evt.target.closest) return;
+    const anchor = evt.target.closest(".datajackui-button");
+    if (!anchor) return;
+    evt.preventDefault();
+    evt.stopPropagation();
+    const match =
+      window.location.href.match(/https:\/\/store\.steampowered\.com\/app\/(\d+)/) ||
+      window.location.href.match(/https:\/\/steamcommunity\.com\/app\/(\d+)/);
+    const appid = match ? parseInt(match[1], 10) : NaN;
+    if (isNaN(appid)) return;
+    if (runState.inProgress && runState.appid === appid) return;
+    startDataJackUIAdd(appid, anchor);
+  }, false);
 
   // SPA navigation detection: the store is single-page-ish, so watch for URL changes
   // (interval + popstate + pushState/replaceState hooks below) to re-add our buttons. Init
