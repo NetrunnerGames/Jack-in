@@ -38,6 +38,26 @@ local function ensure_backend_running()
     local response = http.get(BACKEND_BASE .. "/has/0", { timeout = 2 })
     if response then return end -- already up
 
+    local is_linux = (package.config:sub(1, 1) == "/")
+    if is_linux then
+        local home = m_utils.getenv("HOME") or ""
+        local xdg_data = m_utils.getenv("XDG_DATA_HOME")
+        if not xdg_data or xdg_data == "" then
+            xdg_data = home .. "/.local/share"
+        end
+        local bin_path = xdg_data .. "/DataJackUI/DataJackUI"
+        if not fs.exists(bin_path) then
+            bin_path = home .. "/.local/bin/DataJackUI"
+        end
+        if not fs.exists(bin_path) then
+            logger.warn("DataJackUI binary not found at " .. bin_path)
+            return
+        end
+        m_utils.exec('"' .. bin_path .. '" --minimized >/dev/null 2>&1 &')
+        logger.log("Launched DataJackUI backend: " .. bin_path)
+        return
+    end
+
     local local_appdata = m_utils.getenv("LOCALAPPDATA")
     if not local_appdata or local_appdata == "" then
         logger.warn("LOCALAPPDATA not available, cannot launch DataJackUI backend")
@@ -87,6 +107,17 @@ end
 -- ── IceBreaker IPC Named Pipe Bridge (\\.\pipe\IceBreaker_IPC) ────────────────
 
 local function ipc_send(command)
+    if package.config:sub(1, 1) == "/" then
+        local xdg_rt = m_utils.getenv("XDG_RUNTIME_DIR")
+        local sock = (xdg_rt and xdg_rt ~= "") and (xdg_rt .. "/icebreaker_ipc.sock") or "/tmp/icebreaker_ipc.sock"
+        if not fs.exists(sock) then return nil end
+        local handle = io.popen('printf "%s\\n" "' .. command:gsub('"', '\\"') .. '" | nc -U "' .. sock .. '" 2>/dev/null')
+        if not handle then return nil end
+        local res = handle:read("*l")
+        handle:close()
+        return res
+    end
+
     local pipe = io.open([[\.\pipe\IceBreaker_IPC]], "r+")
     if not pipe then return nil end
     pipe:write(command .. "\n")

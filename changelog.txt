@@ -1,1 +1,2 @@
-﻿[+] Intercept Steam Workshop "+" (Subscribe to Download) button to download manifests directly via DataJackUI
+﻿[-] Removed the added-games notification window
+[-] Removed automatic installed-games check

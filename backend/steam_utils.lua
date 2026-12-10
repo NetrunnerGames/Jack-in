@@ -95,7 +95,12 @@ end
 
 function steam_utils.open_game_folder(path)
     if not path or path == "" or not fs.exists(path) then return false end
-    
+
+    if package.config:sub(1, 1) == "/" then
+        m_utils.exec('xdg-open "' .. path .. '" >/dev/null 2>&1 &')
+        return true
+    end
+
     path = path:gsub("/", "\\")
     local cmd = 'explorer "' .. path .. '"'
     m_utils.exec(cmd)

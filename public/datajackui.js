@@ -3434,7 +3434,7 @@
                       ? payload.apps
                       : [];
                   if (apps.length > 0) {
-                    showLoadedAppsPopup(apps);
+                    // Loaded-apps popup disabled
                   }
                 } catch (_) {}
               });

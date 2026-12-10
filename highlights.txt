@@ -1,1 +1,2 @@
-﻿- Workshop "+" button now downloads manifests directly via DataJackUI
+﻿- Removed the added-games notification window
+- Removed automatic installed-games check
