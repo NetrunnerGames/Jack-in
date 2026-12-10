@@ -543,9 +543,8 @@
       window.__DataJackUIPresenceCheckInFlight = false;
       window.__DataJackUIPresenceCheckAppId = undefined;
       // Update translations and re-add buttons
-      
-        addDataJackUIButton(true);
-      
+      addDataJackUIButton(true);
+      if (typeof startAppPageObserver === "function") startAppPageObserver();
     }
   }
   // Check URL changes periodically and on popstate
@@ -564,40 +563,47 @@
     setTimeout(checkUrlChange, 100);
   };
 
-  // Catch dynamically added content: Steam builds out the header and the game-page button
-  // row asynchronously (and re-injects links well after page load). Debounce each mutation
-  // burst into one cheap check — if a target container is present but our button isn't there
-  // yet, (re)insert. The old version scanned only the first 10 mutations / first 3 added nodes
-  // and matched only top-level added nodes, so a container inserted nested inside a larger
-  // subtree (common) was missed — that was a primary cause of the button intermittently not
-  // appearing. A couple of querySelectors per debounced burst is negligible for gamepad input.
-  if (typeof MutationObserver !== "undefined") {
-    let mutationTimeout;
+  // Lightweight scoped observer: only active on /app/ pages until the button is inserted (or 10s max).
+  let appObserver = null;
+  let appObserverStopTimer = null;
+  function startAppPageObserver() {
+    if (typeof MutationObserver === "undefined") return;
+    if (appObserver) {
+      appObserver.disconnect();
+      appObserver = null;
+    }
+    clearTimeout(appObserverStopTimer);
+    if (!/\/app\/\d+/.test(window.location.href || "")) return;
+    if (document.querySelector(".datajackui-button") || window.__DataJackUIGameAdded === true) return;
 
-    const observer = new MutationObserver(function () {
+    const root =
+      document.querySelector(".game_area_purchase, .apphub_HomeHeader, #tabletGrid, .page_content_ctn") ||
+      document.body;
+    if (!root) return;
+
+    let mutationTimeout;
+    appObserver = new MutationObserver(function () {
       clearTimeout(mutationTimeout);
       mutationTimeout = setTimeout(function () {
+        if (document.querySelector(".datajackui-button") || window.__DataJackUIGameAdded === true) {
+          if (appObserver) { appObserver.disconnect(); appObserver = null; }
+          return;
+        }
         var gameContainer = document.querySelector(
           ".steamdb-buttons, [data-steamdb-buttons], .apphub_OtherSiteInfo, #queueBtnFollow",
         );
-        var needGameBtn =
-          !!gameContainer &&
-          !document.querySelector(".datajackui-button") &&
-          window.__DataJackUIGameAdded !== true;
-        var needHeaderBtn =
-          !!document.querySelector("._1wn1lBlAzl3HMRqS1llwie") &&
-          !document.querySelector(".datajackui-header-button");
-        if (needGameBtn || needHeaderBtn) {
+        if (gameContainer) {
           addDataJackUIButton(true);
         }
       }, 300);
     });
 
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-    });
+    appObserver.observe(root, { childList: true, subtree: true });
+    appObserverStopTimer = setTimeout(function () {
+      if (appObserver) { appObserver.disconnect(); appObserver = null; }
+    }, 10000);
   }
+  startAppPageObserver();
 
   // ============================================
   // GAMEPAD NAVIGATION INTEGRATION
