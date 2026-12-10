@@ -44,13 +44,18 @@
       } catch (_) {}
     }
 
-    const obs = new MutationObserver(() => {
+    let lastHref = "";
+    function checkRoute() {
+      const href = window.location.href || "";
+      if (href === lastHref) return;
+      lastHref = href;
       const appId = getLibraryAppId();
       if (appId) checkAndAutoUpdate(appId);
-    });
-    if (document.body) {
-      obs.observe(document.body, { childList: true, subtree: true });
     }
+    checkRoute();
+    window.addEventListener("popstate", checkRoute);
+    window.addEventListener("hashchange", checkRoute);
+    setInterval(checkRoute, 3000);
   })();
 
   // ============================================
