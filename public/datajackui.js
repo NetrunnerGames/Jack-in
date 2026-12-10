@@ -165,26 +165,6 @@
     "zh-TW": "{\"Add via DataJackUI\":\"透過 DataJackUI 新增\",\"Advanced\":\"進階\",\"All-In-One Fixes\":\"一鍵修復\",\"Apply\":\"套用\",\"Applying {fix}\":\"正在套用 {fix}\",\"Are you sure you want to un-fix? This will remove fix files and verify game files.\":\"確定要還原修復嗎？這將會移除修復檔案並驗證遊戲檔案。\",\"Are you sure?\":\"確定嗎？\",\"Back\":\"返回\",\"Base Game\":\"本體遊戲\",\"Cancel\":\"取消\",\"Cancellation failed\":\"取消失敗\",\"Cancelled\":\"已取消\",\"Cancelled by user\":\"已被使用者取消\",\"Cancelled: {reason}\":\"已取消：{reason}\",\"Cancelling...\":\"正在取消...\",\"Check for updates\":\"檢查更新\",\"Checking availability…\":\"正在檢查可用性…\",\"Checking content…\":\"正在檢查內容…\",\"Checking generic fix...\":\"正在檢查通用修復...\",\"Checking key...\":\"正在驗證金鑰...\",\"Checking online-fix...\":\"正在檢查 online-fix...\",\"Checking…\":\"正在檢查…\",\"Close\":\"關閉\",\"Confirm\":\"確認\",\"Content details =>\":\"內容詳情 =>\",\"DLC Detected\":\"偵測到 DLC\",\"DLCs are added together with the base game. To add fixes for this DLC, please go to the base game page: <br><br><b>{gameName}</b>\":\"DLC 會與本體遊戲一起新增。若要為此 DLC 新增修復，請前往本體遊戲頁面：<br><br><b>{gameName}</b>\",\"Discord\":\"Discord\",\"Dismiss\":\"關閉\",\"Dlc: \":\"DLC: \",\"Downloading...\":\"正在下載...\",\"Downloading: {percent}%\":\"正在下載：{percent}%\",\"Downloading…\":\"正在下載…\",\"Error applying fix\":\"套用修復時發生錯誤\",\"Error checking for fixes\":\"檢查修復時發生錯誤\",\"Error starting Online Fix\":\"啟動 Online Fix 時發生錯誤\",\"Error starting un-fix\":\"啟動還原修復時發生錯誤\",\"Error! Code: {code}\":\"錯誤！代碼：{code}\",\"Error, Code: {code}\":\"錯誤，代碼：{code}\",\"Error, Timed Out\":\"錯誤，連線逾時\",\"Error: {error}\":\"錯誤: {error}\",\"Expires\":\"到期\",\"Extracting to game folder...\":\"正在解壓縮至遊戲資料夾...\",\"Failed\":\"失敗\",\"Failed to cancel fix download\":\"無法取消修復下載\",\"Failed to check for fixes.\":\"無法檢查修復。\",\"Failed to load free APIs.\":\"無法載入免費 API。\",\"Failed to start fix download\":\"無法開始下載修復\",\"Failed to start un-fix\":\"無法開始還原修復\",\"Failed to verify key\":\"金鑰驗證失敗\",\"Failed: {error}\":\"失敗：{error}\",\"Fetch Free API's\":\"取得免費 API\",\"Fetching game name...\":\"正在取得遊戲名稱...\",\"Finishing…\":\"即將完成…\",\"Fixes Menu\":\"修復選單\",\"Found\":\"已找到\",\"Game Added!\":\"遊戲已新增！\",\"Game added!\":\"遊戲已新增！\",\"Game folder\":\"遊戲資料夾\",\"Game install path not found\":\"找不到遊戲安裝路徑\",\"Game not found on any available API.\":\"在任何可用的 API 上都找不到遊戲。\",\"Generic Fix\":\"通用修復\",\"Generic fix found!\":\"已找到通用修復！\",\"Go to Base Game\":\"前往本體遊戲\",\"Hide\":\"隱藏\",\"Included\":\"已包含\",\"Initializing download...\":\"正在初始化下載...\",\"Installing…\":\"正在安裝…\",\"Invalid Morrenus API Key format\":\"Morrenus API金鑰格式無效\",\"Invalid key format\":\"金鑰格式無效\",\"Invalid or rejected key\":\"無效或被拒絕的金鑰\",\"Join the Discord!\":\"加入 Discord！\",\"Left click to install, Right click for SteamDB\":\"左鍵安裝，右鍵開啟 SteamDB\",\"Loaded free APIs: {count}\":\"已載入免費 API：{count}\",\"Loading APIs...\":\"正在載入 API...\",\"Loading fixes...\":\"正在載入修復...\",\"Look for Fixes\":\"搜尋修復\",\"DataJackUI backend unavailable\":\"DataJackUI 後端無法使用\",\"DataJackUI · AIO Fixes Menu\":\"DataJackUI · 一鍵修復選單\",\"DataJackUI · Added Games\":\"DataJackUI · 已新增的遊戲\",\"DataJackUI · Fixes Menu\":\"DataJackUI · 修復選單\",\"DataJackUI · Menu\":\"DataJackUI · 選單\",\"DataJackUI · {api}\":\"DataJackUI · {api}\",\"Manage Game\":\"管理遊戲\",\"Missing\":\"缺少\",\"No games found.\":\"找不到任何遊戲。\",\"No generic fix\":\"沒有通用修復\",\"No online-fix\":\"沒有 online-fix\",\"No updates available.\":\"沒有可用的更新。\",\"No workshop for the game\":\"此遊戲沒有創意工坊\",\"Not found\":\"未找到\",\"Online Fix\":\"線上修復\",\"Online Fix (Unsteam)\":\"Online Fix (Unsteam)\",\"Online-fix found!\":\"已找到 Online-fix！\",\"Only possible thanks to {name} 💜\":\"感謝 {name} 才能實現 💜\",\"Proceed\":\"繼續\",\"Processing package…\":\"正在處理套件…\",\"Remove via DataJackUI\":\"透過 DataJackUI 移除\",\"Removed {count} files. Running Steam verification...\":\"已移除 {count} 個檔案。正在執行 Steam 驗證...\",\"Removing fix files...\":\"正在移除修復檔案...\",\"Restart Steam\":\"重新啟動 Steam\",\"Restart Steam now?\":\"現在要重新啟動 Steam 嗎？\",\"Searching across sources...\":\"跨來源搜尋中...\",\"Select Download Source\":\"選擇下載源\",\"Settings\":\"設定\",\"Skipped\":\"已略過\",\"The game has been added successfully.\":\"遊戲已成功新增。\",\"This game may not work, support for it wont be given in our discord\":\"此遊戲可能無法運行，我們的 discord 將不提供支持\",\"Un-Fix (verify game)\":\"還原修復（驗證遊戲）\",\"Un-Fixing game\":\"正在還原遊戲修復\",\"Unknown Game\":\"未知遊戲\",\"Unknown error\":\"未知錯誤\",\"Usage\":\"用量\",\"Verifying API limits...\":\"正在驗證API限制...\",\"Waiting…\":\"等待中…\",\"Working…\":\"處理中…\",\"Workshop: \":\"創意工坊: \",\"You have exceeded your daily download limit. Please wait until tomorrow for more uses, or upgrade your plan on the Morrenus website.\":\"您已超過每日下載限制。請等到明天再使用，或在Morrenus網站上升級您的方案。\",\"Your Morrenus API key is invalid or expired. Please check your key in the settings or regenerate it on the Morrenus website.\":\"您的Morrenus API金鑰無效或已過期。請在設定中檢查您的金鑰或在Morrenus網站上重新產生。\",\"bigpicture.mouseTip\":\"在 Steam 中使用滑鼠模式：Guide 鍵 + 右搖桿，按 RB 點擊\",\"common.alert.ok\":\"OK\",\"common.appName\":\"DataJackUI\",\"common.error.unsupportedOption\":\"不支援的選項類型：{type}\",\"common.status.error\":\"錯誤\",\"common.status.loading\":\"載入中...\",\"common.status.success\":\"成功\",\"common.translationMissing\":\"缺少翻譯\",\"common.warning\":\"警告\",\"days left\":\"天剩餘\",\"disclaimer.inputLabel\":\"在下方輸入框中輸入「我了解」以繼續\",\"disclaimer.inputPlaceholder\":\"我了解\",\"disclaimer.line1\":\"DataJackUI 與 Millennium 沒有任何關聯\",\"disclaimer.line2\":\"Millennium 不會在他們的 Discord 上為此外掛提供支援\",\"disclaimer.line3\":\"如果你在 Millennium 的 Discord 上尋求協助，你將會被兩個伺服器同時封禁\",\"disclaimer.title\":\"重要提醒\",\"gameStatus.denuvo\":\"Denuvo\",\"gameStatus.needsFixes\":\"有可用修復\",\"gameStatus.playable\":\"可遊玩\",\"gameStatus.unplayable\":\"無法遊玩\",\"menu.advancedLabel\":\"進階\",\"menu.checkForUpdates\":\"檢查更新\",\"menu.discord\":\"Discord\",\"menu.error.getPath\":\"取得遊戲路徑時發生錯誤\",\"menu.error.noAppId\":\"無法取得遊戲的 AppID\",\"menu.error.noInstall\":\"找不到已安裝的遊戲\",\"menu.error.notInstalled\":\"遊戲尚未安裝！請先新增並安裝 :D\",\"menu.fetchFreeApis\":\"取得免費 API\",\"menu.fixesMenu\":\"修復選單\",\"menu.joinDiscordLabel\":\"加入 Discord！\",\"menu.manageGameLabel\":\"管理遊戲\",\"menu.remove.confirm\":\"要移除此遊戲的 DataJackUI 嗎？\",\"menu.remove.failure\":\"無法移除 DataJackUI。\",\"menu.remove.success\":\"已移除此遊戲的 DataJackUI。\",\"menu.removeDataJackUI\":\"透過 DataJackUI 移除遊戲\",\"menu.settings\":\"設定\",\"menu.title\":\"DataJackUI · 選單\",\"settings.close\":\"關閉\",\"settings.donateKeys.description\":\"允許 DataJackUI 捐贈多餘的 Steam 金鑰。\",\"settings.donateKeys.label\":\"捐贈金鑰\",\"settings.donateKeys.no\":\"否\",\"settings.donateKeys.yes\":\"是\",\"settings.empty\":\"沒有可用的設定。\",\"settings.error\":\"無法載入設定。\",\"settings.fastDownload.description\":\"新增遊戲時自動選擇第一個可用源。\",\"settings.fastDownload.label\":\"快速下載\",\"settings.general\":\"一般\",\"settings.generalDescription\":\"DataJackUI 全域偏好設定。\",\"settings.installedFixes.date\":\"安裝時間：\",\"settings.installedFixes.delete\":\"刪除\",\"settings.installedFixes.deleteConfirm\":\"確定要移除此修復嗎？這將會刪除修復檔案並執行 Steam 驗證。\",\"settings.installedFixes.deleteError\":\"無法移除修復。\",\"settings.installedFixes.deleteSuccess\":\"已成功移除修復！\",\"settings.installedFixes.deleting\":\"正在移除修復...\",\"settings.installedFixes.empty\":\"尚未安裝任何修復。\",\"settings.installedFixes.error\":\"無法載入已安裝的修復。\",\"settings.installedFixes.files\":\"{count} 個檔案\",\"settings.installedFixes.loading\":\"正在搜尋已安裝的修復...\",\"settings.installedFixes.title\":\"已安裝的修復\",\"settings.installedFixes.type\":\"類型：\",\"settings.installedLua.delete\":\"移除\",\"settings.installedLua.deleteConfirm\":\"要移除此遊戲的 DataJackUI 嗎？\",\"settings.installedLua.deleteError\":\"無法透過 DataJackUI 移除。\",\"settings.installedLua.deleteSuccess\":\"已成功透過 DataJackUI 移除！\",\"settings.installedLua.deleting\":\"正在透過 DataJackUI 移除...\",\"settings.installedLua.disabled\":\"已停用\",\"settings.installedLua.empty\":\"尚未安裝任何 Lua 腳本。\",\"settings.installedLua.error\":\"無法載入已安裝的 Lua 腳本。\",\"settings.installedLua.loading\":\"正在搜尋已安裝的 Lua 腳本...\",\"settings.installedLua.modified\":\"修改時間：\",\"settings.installedLua.title\":\"透過 DataJackUI 的遊戲\",\"settings.installedLua.unknownInfo\":\"顯示「未知遊戲」的項目是從外部來源安裝的（非透過 DataJackUI）。\",\"settings.language.description\":\"選擇 DataJackUI 介面使用的語言。\",\"settings.language.label\":\"語言\",\"settings.language.option.en\":\"英文\",\"settings.language.option.pt-BR\":\"巴西葡萄牙文\",\"settings.loading\":\"正在載入設定...\",\"settings.noChanges\":\"沒有需要儲存的變更。\",\"settings.refresh\":\"重新整理\",\"settings.refreshing\":\"正在重新整理...\",\"settings.save\":\"儲存設定\",\"settings.saveError\":\"無法儲存設定。\",\"settings.saveSuccess\":\"設定已成功儲存。\",\"settings.saving\":\"正在儲存...\",\"settings.search.clear\":\"清除搜尋\",\"settings.search.noResults\":\"找不到任何結果\",\"settings.search.placeholder\":\"搜尋設定、遊戲、修復...\",\"settings.theme.description\":\"選擇 DataJackUI 介面的色彩主題。\",\"settings.theme.label\":\"主題\",\"settings.title\":\"DataJackUI · 設定\",\"settings.unsaved\":\"有未儲存的變更\",\"settings.useSteamLanguage.description\":\"使用 Steam 用戶端的語言，而非 DataJackUI 的設定。\",\"settings.useSteamLanguage.label\":\"使用 Steam 語言\",\"settings.useSteamLanguage.no\":\"否\",\"settings.useSteamLanguage.yes\":\"是\",\"{fix} applied successfully!\":\"{fix} 已成功套用！\",\"settings.morrenusApiKey.label\":\"Morrenus API 金鑰\",\"settings.morrenusApiKey.description\":\"使用 Sadie Source 需要 API 金鑰。從 {link} 取得\",\"settings.morrenusApiKey.placeholder\":\"輸入您的 API 金鑰\"}",
   };
   const LT_LOCALE_CACHE = {};
-  function ltGetLocaleStrings(lang) {
-    if (!lang || !LT_LOCALES[lang]) lang = "en";
-    if (!LT_LOCALE_CACHE[lang]) {
-      try { LT_LOCALE_CACHE[lang] = JSON.parse(LT_LOCALES[lang]); }
-      catch (e) { LT_LOCALE_CACHE[lang] = {}; }
-    }
-    return LT_LOCALE_CACHE[lang];
-  }
-  function ltResolveLang(pref) {
-    let l = (typeof pref === "string" && pref) ? pref : ((document.documentElement && document.documentElement.lang) || "en");
-    const low = String(l).toLowerCase();
-    if (low === "pt-br") return "pt-BR";
-    if (low === "zh-cn") return "zh-CN";
-    if (low === "zh-tw") return "zh-TW";
-    if (low === "es-419") return "es";
-    if (LT_LOCALES[l]) return l;
-    if (LT_LOCALES[low]) return low;
-    return "en";
-  }
-
   // ============================================================
   // DataJackUI GUI backend shim
   // ------------------------------------------------------------
@@ -709,29 +689,6 @@
 
   const TRANSLATION_PLACEHOLDER = "translation missing";
 
-  function applyTranslationBundle(bundle) {
-    if (!bundle || typeof bundle !== "object") return;
-    const stored = window.__DataJackUII18n || {};
-    if (bundle.language) {
-      stored.language = String(bundle.language);
-    } else if (!stored.language) {
-      stored.language = "en";
-    }
-    if (bundle.strings && typeof bundle.strings === "object") {
-      stored.strings = bundle.strings;
-    } else if (!stored.strings) {
-      stored.strings = {};
-    }
-    if (Array.isArray(bundle.locales)) {
-      stored.locales = bundle.locales;
-    } else if (!Array.isArray(stored.locales)) {
-      stored.locales = [];
-    }
-    stored.ready = true;
-    stored.lastFetched = Date.now();
-    window.__DataJackUII18n = stored;
-  }
-
   // Theme definitions (pulled from themes.json; inline only used as fallback)
   const DEFAULT_THEMES = {
     original: {
@@ -757,440 +714,7 @@
   let THEMES = DEFAULT_THEMES;
   let themesLoaded = false;
 
-  function normalizeThemesPayload(input) {
-    try {
-      let payload = input;
-      if (typeof payload === "string") payload = JSON.parse(payload);
-      if (payload && typeof payload === "object") {
-        if (Array.isArray(payload.themes)) return payload.themes;
-        if (Array.isArray(payload.result)) return payload.result;
-        if (payload.result && Array.isArray(payload.result.themes))
-          return payload.result.themes;
-        if (Array.isArray(payload.value)) return payload.value;
-      }
-      if (Array.isArray(payload)) return payload;
-    } catch (_) {
-      /* ignore */
-    }
-    return [];
-  }
-
-  function _applyBackendThemes(themesArray) {
-    try {
-      const themes = normalizeThemesPayload(themesArray);
-      if (!Array.isArray(themes) || themes.length === 0) return;
-      const map = {};
-      themes.forEach(function (t) {
-        if (!t || (!t.value && !t.key)) return;
-        const key = t.value || t.key;
-        map[key] = {
-          ...t,
-          value: key,
-        };
-      });
-      if (Object.keys(map).length === 0) return;
-      // Merge into existing THEMES if themes have been loaded, otherwise start from DEFAULT_THEMES
-      THEMES = { ...(themesLoaded ? THEMES : DEFAULT_THEMES), ...map };
-      themesLoaded = true;
-      try {
-        ensureDataJackUIStyles();
-      } catch (_) {}
-    } catch (e) {
-      console.warn("Failed to apply backend themes", e);
-    }
-  }
-
-  function loadThemesFromFile() {
-    try {
-      return fetch("themes/themes.json", {
-        cache: "no-store",
-      })
-        .then(function (res) {
-          if (!res || !res.ok) return null;
-          return res.json();
-        })
-        .then(function (json) {
-          if (!json) return null;
-          _applyBackendThemes(json);
-          return json;
-        })
-        .catch(function () {
-          return null;
-        });
-    } catch (_) {
-      return Promise.resolve(null);
-    }
-  }
-
-  function loadThemesFromBackend() {
-    if (
-      typeof Millennium === "undefined" ||
-      typeof Millennium.callServerMethod !== "function"
-    ) {
-      return Promise.resolve(null);
-    }
-    return Millennium.callServerMethod("datajackui", "GetThemes", {
-      contentScriptQuery: "",
-    })
-      .then(function (res) {
-        try {
-          const payload = typeof res === "string" ? JSON.parse(res) : res;
-          if (payload && payload.success && payload.themes) {
-            _applyBackendThemes(payload.themes);
-            return payload.themes;
-          }
-        } catch (_) {}
-        return null;
-      })
-      .catch(function () {
-        return null;
-      });
-  }
-
-  function loadThemes() {
-    return Promise.all([loadThemesFromFile(), loadThemesFromBackend()]).catch(
-      function () {
-        /* ignore */
-      },
-    );
-  }
-
   // Trigger load (non-blocking). Keeps DEFAULT_THEMES as a safe fallback.
-  loadThemes();
-
-  function getCurrentThemeKey() {
-    try {
-      const settings = window.__DataJackUISettings || {};
-      const themeKey = (settings.values || {}).general || {};
-      return themeKey.theme || "original";
-    } catch (e) {
-      return "original";
-    }
-  }
-
-  function getCurrentTheme() {
-    try {
-      const themeName = getCurrentThemeKey();
-      const theme = THEMES[themeName] || THEMES.original;
-      if (!THEMES[themeName]) {
-        try {
-          backendLog(
-            "DataJackUI: Theme " +
-              themeName +
-              " not found in THEMES, using original. Available: " +
-              Object.keys(THEMES).join(", "),
-          );
-        } catch (_) {}
-      }
-      return theme;
-    } catch (e) {
-      return THEMES.original;
-    }
-  }
-
-  function hexToRgb(hex) {
-    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-    return result
-      ? [
-          parseInt(result[1], 16),
-          parseInt(result[2], 16),
-          parseInt(result[3], 16),
-        ]
-      : [102, 192, 244];
-  }
-
-  function getThemeColors() {
-    const theme = getCurrentTheme();
-    const rgb = hexToRgb(theme.accent);
-    return {
-      modalBg: `linear-gradient(135deg, ${theme.bgPrimary} 0%, ${theme.bgSecondary} 100%)`,
-      border: theme.accent,
-      borderRgba: theme.border,
-      text: theme.text,
-      textSecondary: theme.textSecondary,
-      accent: theme.accent,
-      accentLight: theme.accentLight,
-      gradient: theme.gradient,
-      gradientLight: theme.gradientLight,
-      shadow: theme.shadow,
-      shadowHover: theme.shadowHover,
-      shadowRgba: theme.shadow.replace("0.4", "0.3"),
-      bgContainer: theme.bgContainer,
-      bgTertiary: theme.bgTertiary,
-      bgHover: theme.bgHover,
-      rgbString: rgb.join(","),
-    };
-  }
-
-  function generateThemeStyles(theme) {
-    return `
-            /* Force overlay backdrops to follow the active theme (overrides inline styles) */
-            .datajackui-settings-overlay,
-            .datajackui-overlay,
-            .datajackui-confirm-overlay,
-            .datajackui-loadedapps-overlay {
-                background: rgba(9, 10, 15, 0.85) !important;
-                backdrop-filter: blur(20px) !important;
-                -webkit-backdrop-filter: blur(20px) !important;
-            }
-
-            /* Prefer overlay-scoped select rules to override theme CSS files */
-            .datajackui-settings-overlay select,
-            .datajackui-overlay select,
-            .datajackui-loadedapps-overlay select {
-                background-color: ${theme.bgTertiary} !important;
-                color: ${theme.text} !important;
-                border: 1px solid ${theme.border} !important;
-                border-radius: 3px !important;
-                padding: 6px 8px !important;
-                font-size: 14px !important;
-            }
-            .datajackui-settings-overlay select option,
-            .datajackui-overlay select option,
-            .datajackui-loadedapps-overlay select option {
-                background-color: ${theme.bgPrimary} !important;
-                color: ${theme.text} !important;
-            }
-            .datajackui-settings-overlay select option:checked,
-            .datajackui-overlay select option:checked,
-            .datajackui-loadedapps-overlay select option:checked {
-                background: ${theme.accent} !important;
-                color: ${theme.text} !important;
-            }
-            .datajackui-settings-overlay select:hover,
-            .datajackui-overlay select:hover,
-            .datajackui-loadedapps-overlay select:hover {
-                border-color: ${theme.borderHover} !important;
-            }
-            .datajackui-settings-overlay select:focus,
-            .datajackui-overlay select:focus,
-            .datajackui-loadedapps-overlay select:focus {
-                outline: none !important;
-                border-color: ${theme.accent} !important;
-                box-shadow: 0 0 0 2px ${theme.shadow} !important;
-            }
-            .datajackui-btn {
-                padding: 10px 20px;
-                background: rgba(255, 255, 255, 0.05);
-                border: 1px solid rgba(255, 255, 255, 0.18);
-                border-radius: 12px;
-                color: #cbd5e1;
-                font-size: 14px;
-                font-weight: 600;
-                text-decoration: none;
-                transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-                cursor: pointer;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-                letter-spacing: -0.01em;
-            }
-            .datajackui-btn:hover:not([data-disabled="1"]) {
-                background: rgba(255, 255, 255, 0.12);
-                border-color: rgba(255, 255, 255, 0.35);
-                color: #ffffff;
-                transform: translateY(-1px);
-                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-            }
-            .datajackui-btn.primary {
-                background: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(139, 92, 246, 0.22) 100%);
-                border: 1px solid rgba(56, 189, 248, 0.5);
-                color: #38bdf8 !important;
-                font-weight: 700;
-                box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
-                text-shadow: none;
-            }
-            .datajackui-btn.primary:hover:not([data-disabled="1"]) {
-                background: linear-gradient(135deg, rgba(56, 189, 248, 0.35) 0%, rgba(139, 92, 246, 0.35) 100%);
-                border-color: rgba(56, 189, 248, 0.8);
-                color: #ffffff !important;
-                transform: translateY(-2px) scale(1.02);
-                box-shadow: 0 0 25px rgba(56, 189, 248, 0.45);
-            }
-
-            /* Modern Toggle Switch */
-            .datajackui-toggle-container {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                width: 100%;
-            }
-            .datajackui-toggle-label-wrap {
-                display: flex;
-                flex-direction: column;
-                gap: 4px;
-                flex: 1;
-                margin-right: 20px;
-            }
-            .datajackui-toggle {
-                position: relative;
-                display: inline-block;
-                width: 50px;
-                height: 26px;
-                flex-shrink: 0;
-            }
-            .datajackui-toggle input {
-                opacity: 0;
-                width: 0;
-                height: 0;
-            }
-            .datajackui-slider {
-                position: absolute;
-                cursor: pointer;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background-color: rgba(255, 255, 255, 0.1);
-                transition: .4s;
-                border-radius: 34px;
-                border: 1px solid rgba(255, 255, 255, 0.2);
-            }
-            .datajackui-slider:before {
-                position: absolute;
-                content: "";
-                height: 18px;
-                width: 18px;
-                left: 3px;
-                bottom: 3px;
-                background-color: #ffffff;
-                transition: .4s;
-                border-radius: 50%;
-                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-            }
-            input:checked + .datajackui-slider {
-                background-color: #1a9fff;
-                border-color: #1a9fff;
-            }
-            input:checked + .datajackui-slider:before {
-                transform: translateX(24px);
-            }
-            .datajackui-slider:hover {
-                border-color: #1a9fff;
-            }
-
-            @keyframes fadeIn {
-                from { opacity: 0; }
-                to { opacity: 1; }
-            }
-            @keyframes slideUp {
-                from {
-                    opacity: 0;
-                    transform: scale(0.9);
-                }
-                to {
-                    opacity: 1;
-                    transform: scale(1);
-                }
-            }
-            @keyframes spin {
-                from { transform: rotate(0deg); }
-                to { transform: rotate(360deg); }
-            }
-            @keyframes pulse {
-                0%, 100% { opacity: 1; }
-                50% { opacity: 0.7; }
-            }
-
-            /* Store header button - DataJackUI themed icon button */
-            button.datajackui-header-button {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                align-self: center;
-                width: 36px;
-                height: 36px;
-                padding: 0;
-                border: 2px solid ${theme.border.replace("0.3", "0.5")};
-                border-radius: 4px;
-                background: ${theme.bgSecondary};
-                color: ${theme.text};
-                cursor: pointer;
-                transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-                box-shadow: 0 2px 8px ${theme.shadow};
-                margin-left: 12px;
-            }
-            button.datajackui-header-button:hover {
-                background: ${theme.bgHover};
-                transform: translateY(-1px);
-                box-shadow: 0 4px 12px ${theme.shadowHover};
-                border-color: ${theme.borderHover};
-            }
-            button.datajackui-header-button:focus-visible {
-                outline: 2px solid ${theme.accent};
-                outline-offset: 2px;
-            }
-            button.datajackui-header-button img,
-            button.datajackui-header-button svg {
-                height: 16px;
-                width: 16px;
-            }
-        `;
-  }
-
-  function ensureThemeStylesheet(themeKey) {
-    const id = "datajackui-theme-css";
-    const href = "themes/" + themeKey + ".css";
-    const link = document.getElementById(id);
-    if (link) {
-      const currentTheme = link.getAttribute("data-theme");
-      if (currentTheme === themeKey) return;
-      link.href = href;
-      link.setAttribute("data-theme", themeKey);
-      return;
-    }
-    try {
-      const el = document.createElement("link");
-      el.id = id;
-      el.rel = "stylesheet";
-      el.href = href;
-      el.setAttribute("data-theme", themeKey);
-      document.head.appendChild(el);
-    } catch (err) {
-      backendLog("DataJackUI: Theme CSS injection failed: " + err);
-    }
-  }
-
-  function ensureDataJackUIStyles() {
-    const styleEl = document.getElementById("datajackui-styles");
-    const themeKey = getCurrentThemeKey();
-    const theme = getCurrentTheme();
-    const styles = generateThemeStyles(theme);
-
-    try {
-      ensureThemeStylesheet(themeKey);
-    } catch (_) {}
-
-    if (styleEl) {
-      styleEl.textContent = styles;
-    } else {
-      try {
-        const style = document.createElement("style");
-        style.id = "datajackui-styles";
-        style.textContent = styles;
-        document.head.appendChild(style);
-      } catch (err) {
-        backendLog("DataJackUI: Styles injection failed: " + err);
-      }
-    }
-  }
-
-  function ensureFontAwesome() {
-    if (document.getElementById("datajackui-fontawesome")) return;
-    try {
-      const link = document.createElement("link");
-      link.id = "datajackui-fontawesome";
-      link.rel = "stylesheet";
-      link.href =
-        "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css";
-      link.integrity =
-        "sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==";
-      link.crossOrigin = "anonymous";
-      link.referrerPolicy = "no-referrer";
-      document.head.appendChild(link);
-    } catch (err) {
-      backendLog("DataJackUI: Font Awesome injection failed: " + err);
-    }
-  }
-
   function showSettingsPopup() {
     if (
       document.querySelector(".datajackui-settings-overlay") ||
@@ -1210,9 +734,6 @@
           const d = document.querySelector(".datajackui-overlay");
           if (d) d.remove();
         } catch (_) {}
-        ensureDataJackUIStyles();
-        ensureFontAwesome();
-
         const overlay = document.createElement("div");
         overlay.className = "datajackui-settings-overlay";
         overlay.style.cssText =
@@ -1621,106 +1142,6 @@
       });
   }
 
-  function ensureTranslationsLoaded(forceRefresh, preferredLanguage) {
-    try {
-      if (
-        !forceRefresh &&
-        window.__DataJackUII18n &&
-        window.__DataJackUII18n.ready
-      ) {
-        return Promise.resolve(window.__DataJackUII18n);
-      }
-      if (
-        typeof Millennium === "undefined" ||
-        typeof Millennium.callServerMethod !== "function"
-      ) {
-        window.__DataJackUII18n = window.__DataJackUII18n || {
-          language: "en",
-          locales: [],
-          strings: {},
-          ready: false,
-        };
-        return Promise.resolve(window.__DataJackUII18n);
-      }
-      const settingsVals =
-        ((window.__DataJackUISettings || {}).values || {}).general || {};
-      const useSteamLang =
-        typeof settingsVals.useSteamLanguage === "boolean"
-          ? settingsVals.useSteamLanguage
-          : true;
-      let targetLanguage =
-        typeof preferredLanguage === "string" && preferredLanguage
-          ? preferredLanguage
-          : "";
-      if (!targetLanguage) {
-        let steamLang = document.documentElement.lang || "en";
-        if (steamLang.toLowerCase() === "pt-br") steamLang = "pt-BR";
-        if (steamLang.toLowerCase() === "zh-cn") steamLang = "zh-CN";
-        if (steamLang.toLowerCase() === "zh-tw") steamLang = "zh-TW";
-        if (steamLang.toLowerCase() === "es-419") steamLang = "es";
-        targetLanguage = useSteamLang
-          ? steamLang
-          : (window.__DataJackUII18n && window.__DataJackUII18n.language) || "en";
-      }
-      return Millennium.callServerMethod("datajackui", "GetTranslations", {
-        language: targetLanguage,
-        contentScriptQuery: "",
-      })
-        .then(function (res) {
-          const payload = typeof res === "string" ? JSON.parse(res) : res;
-          if (!payload || payload.success !== true || !payload.strings) {
-            throw new Error("Invalid translation payload");
-          }
-          applyTranslationBundle(payload);
-          // Update button text after translations are loaded
-          updateButtonTranslations();
-          return window.__DataJackUII18n;
-        })
-        .catch(function (err) {
-          backendLog("DataJackUI: translation load failed: " + err);
-          window.__DataJackUII18n = window.__DataJackUII18n || {
-            language: "en",
-            locales: [],
-            strings: {},
-            ready: false,
-          };
-          return window.__DataJackUII18n;
-        });
-    } catch (err) {
-      backendLog("DataJackUI: ensureTranslationsLoaded error: " + err);
-      window.__DataJackUII18n = window.__DataJackUII18n || {
-        language: "en",
-        locales: [],
-        strings: {},
-        ready: false,
-      };
-      return Promise.resolve(window.__DataJackUII18n);
-    }
-  }
-
-  function translateText(key, fallback) {
-    if (!key) {
-      return typeof fallback !== "undefined" ? fallback : "";
-    }
-    try {
-      const store = window.__DataJackUII18n;
-      if (
-        store &&
-        store.strings &&
-        Object.prototype.hasOwnProperty.call(store.strings, key)
-      ) {
-        const value = store.strings[key];
-        if (typeof value === "string") {
-          const trimmed = value.trim();
-          if (trimmed && trimmed.toLowerCase() !== TRANSLATION_PLACEHOLDER) {
-            return value;
-          }
-        }
-      }
-    } catch (_) {}
-    return typeof fallback !== "undefined" ? fallback : key;
-  }
-
   function t(key, fallback) {
     return translateText(key, fallback);
   }
@@ -1760,9 +1181,6 @@
       const s = document.querySelector(".datajackui-settings-overlay");
       if (s) s.remove();
     } catch (_) {}
-
-    ensureDataJackUIStyles();
-    ensureFontAwesome();
     const overlay = document.createElement("div");
     overlay.className = "datajackui-overlay";
     overlay.style.cssText =
@@ -1979,9 +1397,6 @@
   // Custom modern alert dialog
   function showDataJackUIAlert(title, message, onClose) {
     if (document.querySelector(".datajackui-alert-overlay")) return;
-
-    ensureDataJackUIStyles();
-    ensureFontAwesome();
     const overlay = document.createElement("div");
     overlay.className = "datajackui-alert-overlay";
     overlay.style.cssText =
@@ -2069,9 +1484,6 @@
 
     // Create custom modern confirmation dialog
     if (document.querySelector(".datajackui-confirm-overlay")) return;
-
-    ensureDataJackUIStyles();
-    ensureFontAwesome();
     const overlay = document.createElement("div");
     overlay.className = "datajackui-confirm-overlay";
     overlay.style.cssText =
@@ -2155,79 +1567,7 @@
   }
 
   // Ensure consistent spacing for our buttons
-  function ensureStyles() {
-    if (!document.getElementById("datajackui-spacing-styles")) {
-      const style = document.createElement("style");
-      style.id = "datajackui-spacing-styles";
-      style.textContent = `
-                .datajackui-restart-button { margin-left: 0 !important; margin-right: 3px !important; }
-                .datajackui-button { margin-left: 0 !important; margin-right: 0 !important; position: relative !important; }
-                .datajackui-pills-container {
-                    position: absolute !important;
-                    top: -25px !important;
-                    left: 50% !important;
-                    transform: translateX(-50%) !important;
-                    display: inline-flex;
-                    gap: 4px;
-                    align-items: center;
-                    pointer-events: none;
-                    z-index: 10;
-                    white-space: nowrap;
-                }
-                .datajackui-pill {
-                    padding: 2px 6px;
-                    border-radius: 4px;
-                    font-size: 9px;
-                    font-weight: 700;
-                    text-transform: uppercase;
-                    letter-spacing: 0.5px;
-                    display: inline-flex;
-                    align-items: center;
-                    height: 16px;
-                    line-height: 1;
-                    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-                    cursor: default;
-                }
-                .datajackui-pill.red { background: rgba(255, 80, 80, 0.15); color: #ff5050; border: 1px solid rgba(255, 80, 80, 0.3); }
-                .datajackui-pill.green { background: rgba(92, 184, 92, 0.15); color: #5cb85c; border: 1px solid rgba(92, 184, 92, 0.3); }
-                .datajackui-pill.yellow { background: rgba(255, 193, 7, 0.15); color: #ffc107; border: 1px solid rgba(255, 193, 7, 0.3); }
-                .datajackui-pill.orange { background: rgba(255, 136, 0, 0.15); color: #ff8800; border: 1px solid rgba(255, 136, 0, 0.3); }
-            `;
-      document.head.appendChild(style); // This is now separate from the main style block
-    }
-  }
-
   // Function to update button text with current translations
-  function updateButtonTranslations() {
-    try {
-      // Update Restart Steam button
-      const restartBtn = document.querySelector(".datajackui-restart-button");
-      if (restartBtn) {
-        const restartText = lt("Restart Steam");
-        restartBtn.title = restartText;
-        restartBtn.setAttribute("data-tooltip-text", restartText);
-        const rspan = restartBtn.querySelector("span");
-        if (rspan) {
-          rspan.textContent = restartText;
-        }
-      }
-
-      // Update Add via DataJackUI button
-      const datajackuiBtn = document.querySelector(".datajackui-button");
-      if (datajackuiBtn) {
-        const label = lt("Add via DataJackUI");
-        datajackuiBtn.title = label;
-        datajackuiBtn.setAttribute("data-tooltip-text", label);
-        const span = datajackuiBtn.querySelector("span");
-        if (span) {
-          span.textContent = label;
-        }
-      }
-    } catch (err) {
-      backendLog("DataJackUI: updateButtonTranslations error: " + err);
-    }
-  }
-
   // Function to add the DataJackUI button
   // Add throttle to prevent excessive executions
   let lastButtonCheckTime = 0;
@@ -2256,9 +1596,8 @@
       window.__DataJackUIPresenceCheckInFlight = false;
       window.__DataJackUIPresenceCheckAppId = undefined;
       // Ensure translations are loaded and update existing buttons
-      ensureTranslationsLoaded(false).then(function () {
-        updateButtonTranslations();
-      });
+      
+      
     }
 
     // Store Header Button Logic (always visible)
@@ -2268,7 +1607,6 @@
       !document.querySelector(".datajackui-header-button") &&
       !window.__DataJackUIHeaderInserted
     ) {
-      ensureDataJackUIStyles();
       const headerBtn = document.createElement("button");
       headerBtn.type = "button";
       headerBtn.className = "datajackui-header-button Focusable";
@@ -2370,7 +1708,6 @@
           !document.querySelector(".datajackui-restart-button") &&
           !window.__DataJackUIRestartInserted
         ) {
-          ensureStyles();
           // In Big Picture mode, use queue button as reference; otherwise use first link in container
           const referenceBtn = isBigPicture
             ? document.querySelector("#queueBtnFollow")
@@ -2425,9 +1762,8 @@
       // Always update translations for existing buttons (even if not a page change)
       const existingBtn = document.querySelector(".datajackui-button");
       if (existingBtn) {
-        ensureTranslationsLoaded(false).then(function () {
-          updateButtonTranslations();
-        });
+        
+        
       }
 
       // Check if button already exists to avoid duplicates
@@ -2777,7 +2113,6 @@
       fetchSettingsConfig(true)
         .then(function (cfg) {
           try {
-            ensureDataJackUIStyles();
           } catch (_) {}
 
           // Now translations are ready — insert the button in the correct language
@@ -2950,10 +2285,9 @@
       window.__DataJackUIPresenceCheckInFlight = false;
       window.__DataJackUIPresenceCheckAppId = undefined;
       // Update translations and re-add buttons
-      ensureTranslationsLoaded(false).then(function () {
-        updateButtonTranslations();
+      
         addDataJackUIButton(true);
-      });
+      
     }
   }
   // Check URL changes periodically and on popstate
@@ -2981,7 +2315,6 @@
     loadThemes().then(function() {
         return fetchSettingsConfig();
     }).then(function() {
-        if (typeof ensureDataJackUIStyles === "function") ensureDataJackUIStyles();
     }).catch(function(e) {
         try { backendLog("DataJackUI: Boot sequence failed: " + String(e)); } catch(_) {}
     });
@@ -3012,7 +2345,6 @@
           !!document.querySelector("._1wn1lBlAzl3HMRqS1llwie") &&
           !document.querySelector(".datajackui-header-button");
         if (needGameBtn || needHeaderBtn) {
-          updateButtonTranslations();
           addDataJackUIButton(true);
         }
       }, 300);
@@ -3027,8 +2359,6 @@
   function showLoadedAppsPopup(apps) {
     // Avoid duplicates
     if (document.querySelector(".datajackui-loadedapps-overlay")) return;
-    ensureFontAwesome();
-    ensureDataJackUIStyles();
     const overlay = document.createElement("div");
     overlay.className = "datajackui-loadedapps-overlay";
     overlay.style.cssText =

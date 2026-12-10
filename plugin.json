@@ -3,7 +3,7 @@
     "name":  "datajackui",
     "common_name":  "DataJackUI",
     "description":  "DataJackUI Steam Plugin!",
-    "version":  "1.10.3",
+    "version":  "1.10.4",
     "useBackend":  true,
     "backendType":  "lua",
     "include":  [
