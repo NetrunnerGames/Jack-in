@@ -3418,29 +3418,6 @@
             }
           } catch (_) {}
         });
-        // Also show loaded apps list if present (only once per session, store page only)
-        try {
-          if (window.location.hostname === "store.steampowered.com") {
-            if (!sessionStorage.getItem("DataJackUILoadedAppsGate")) {
-              sessionStorage.setItem("DataJackUILoadedAppsGate", "1");
-              Millennium.callServerMethod("datajackui", "ReadLoadedApps", {
-                contentScriptQuery: "",
-              }).then(function (res) {
-                try {
-                  const payload =
-                    typeof res === "string" ? JSON.parse(res) : res;
-                  const apps =
-                    payload && payload.success && Array.isArray(payload.apps)
-                      ? payload.apps
-                      : [];
-                  if (apps.length > 0) {
-                    // Loaded-apps popup disabled
-                  }
-                } catch (_) {}
-              });
-            }
-          }
-        } catch (_) {}
       }
     } catch (_) {}
   }
